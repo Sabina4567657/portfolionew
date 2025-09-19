@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sabina Tarita — Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Sabina Tarita — web design & development portfolio with smooth animations, custom cursor, and live glitter background."/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* фикс для второй фотки */
+    .about-photo {
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Live glitter background -->
+  <canvas id="glitter"></canvas>
+  <div class="noise-overlay"></div>
+
+  <!-- SVG filter for goo/dripping -->
+  <svg width="0" height="100" style="position:absolute">
+    <defs>
+      <filter id="goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+        <feColorMatrix in="blur" result="goo"
+          type="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 22 -10"/>
+        <feBlend in="SourceGraphic" in2="goo"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Custom cursor -->
+  
+  <div class="cursor" id="cursor"></div>
+  <canvas class="cursor-tail" id="cursorTail"></canvas>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="brand">
+      <div class="brand-badge"></div>
+      <span>SABINA • PORTFOLIO</span>
+    </div>
+    <div class="nav-links">
+      <a href="#home" data-nav>Home</a>
+      <a href="#about" data-nav>About</a>
+      <a href="#portfolio" data-nav>Portfolio</a>
+      <a href="#contact" data-nav class="pill-primary">Contact</a>
+      <div class="lang-toggle" aria-label="Language">
+        <button class="active" data-lang="en" aria-pressed="true">EN</button>
+        <button data-lang="ru" aria-pressed="true">RU</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content stack -->
+  <div class="stack" id="stack">
+
+    <!-- HERO / first tab -->
+    <section id="home" aria-label="Home">
+      <div class="hero-inner">
+        <div class="hello-card">
+          <h1 class="hello-title" data-i18n="hero.title">HI, IT’S MY PORTFOLIO</h1>
+          <p class="hello-sub" data-i18n="hero.sub">Explore my world of web design and development with clean motion and bold aesthetics.</p>
+          <div class="cta-row">
+            <button class="cta primary" id="viewPortfolio" data-i18n="hero.cta">View portfolio</button>
+            <button class="cta ghost" data-scroll="#about" data-i18n="hero.about">About me</button>
+          </div>
+        </div>
+
+        <div class="hero-figure" aria-hidden="true">
+          <div class="semi-oval"></div>
+          <div class="name-block">
+            <h1>SABINA TARITA</h1>
+            <h2>web design</h2>
+          </div>
+          <img class="hero-photo" alt="Sabina portrait"
+               src="https://i.ibb.co/bjdg9L3S/5361619482365264784-1-removebg-preview.png"/>
+        </div>
+      </div>
+
+      <!-- Floating design figures -->
+      <svg class="fig" style="left:6%; top:18%; width:64px" viewBox="0 0 24 24" fill="none" stroke="#7dc3ff" stroke-width="1.4">
+        <path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z"/>
+      </svg>
+      <svg class="fig" style="right:12%; bottom:16%; width:70px" viewBox="0 0 24 24" fill="none" stroke="#5eaaff" stroke-width="1.4">
+        <path d="M4 6h16M4 12h10M4 18h8"/>
+      </svg>
+      <svg class="fig" style="right:24%; top:24%; width:50px" viewBox="0 0 24 24" fill="none" stroke="#8fd7ff" stroke-width="1.4">
+        <path d="M12 2v20M2 12h20"/>
+      </svg>
+    </section>
+
+    <!-- ABOUT / second tab -->
+    <section id="about" aria-label="About">
+      <div class="about">
+        <div class="text">
+          <h3 data-i18n="about.hi">Hi! I’m Sabina — web designer & developer.</h3>
+          <p data-i18n="about.p1">
+            I build custom websites from scratch: clean design, smooth animations, and powerful functionality tailored to your vision.
+          </p>
+          <p data-i18n="about.p2">Every project is unique and should reflect your style. I craft clear structure, fast performance, and delightful motion.
+          </p>
+          <p data-i18n="about.p3">
+            I speak Russian, English, Polish, Romanian, Portuguese, and Ukrainian, enabling truly multilingual experiences.
+          </p>
+          <p data-i18n="about.p4">
+            With several years in design, I now expand my portfolio by building sites end-to-end with HTML, CSS, and JavaScript.
+          </p>
+        </div>
+
+        <div class="about-visual">
+          <div class="blob"></div>
+          <img class="about-photo"
+               src="https://i.ibb.co/zH810k47/5361619482365264938-removebg-preview.png"
+               alt="Sabina second portrait">
+          <div class="big-tag">website from scratch</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO GRID -->
+    <section id="portfolio" aria-label="Portfolio">
+      <div class="portfolio">
+        <div class="tile">
+          <h4>Brand Studio Landing</h4>
+          <p>Minimal motion + conversion-first layout.</p>
+        </div>
+        <div class="tile">
+          <h4>E-commerce UI</h4>
+          <p>Clean catalog, filters, micro-interactions.</p>
+        </div>
+        <div class="tile">
+          <h4>Creative Agency</h4>
+          <p>Bold typography, scroll scenes, 3D hints.</p>
+        </div>
+        <div class="tile">
+          <h4>SaaS Dashboard</h4>
+          <p>Data density, clarity, real-time widgets.</p>
+        </div>
+        <div class="tile">
+          <h4>Photography Folio</h4>
+          <p>Masonry grid, subtle depth, lazyload.</p>
+        </div>
+        <div class="tile">
+          <h4>Event Microsite</h4>
+          <p>Schedule, speakers, ticket funnel.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-label="Contact">
+      <div class="contact-wrap">
+        <h3 style="margin:0 0 12px" data-i18n="contact.title">CONTACT ME</h3>
+        <p class="note" data-i18n="contact.note">Your message will be sent to: taritasabina2@gmail.com</p>
+        <form id="contactForm">
+          <div class="field">
+            <label for="first" data-i18n="contact.first">First name</label>
+            <input id="first" name="first" placeholder="John" required/>
+          </div>
+          <div class="field">
+            <label for="last" data-i18n="contact.last">Last name</label>
+            <input id="last" name="last" placeholder="Doe" required/>
+          </div>
+          <div class="field">
+            <label for="email" data-i18n="contact.email">Email</label>
+            <input id="email" type="email" name="email" placeholder="name@email.com" required/>
+          </div>
+          <div class="field">
+            <label for="subject" data-i18n="contact.subject">Project subject</label>
+            <input id="subject" name="subject" placeholder="New website from scratch"/>
+          </div>
+          <div class="field" style="grid-column:1/-1">
+            <label for="message" data-i18n="contact.message">What do you want to build?</label>
+            <textarea id="message" name="message" placeholder="Tell me about your idea…" required></textarea>
+          </div>
+          <div class="contact-actions">
+            <button type="submit" class="cta primary" data-i18n="contact.send">Send message</button>
+            <a class="cta ghost" id="mailto" href="#" data-i18n="contact.mail">Open email</a>
+          </div>
+        </form>
+        <div class="note" id="formStatus" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer></footer>
+  </div>
+
+  <!-- Decorative code card -->
+  <aside class="code-card" aria-hidden="true">
+    <div class="code-head">
+      <div class="dot"></div><div class="dot yellow"></div><div class="dot green"></div>
+      <span style="margin-left:8px; color:#cfe7ff; opacity:.7">snippet.js</span>
+    </div>
+     <script src="script.js"></script>
+</body>
+</html>
